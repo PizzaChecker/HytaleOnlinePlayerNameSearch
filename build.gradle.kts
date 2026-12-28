@@ -16,6 +16,15 @@ java {
     toolchain.languageVersion.set(JavaLanguageVersion.of(property("java_version").toString().toInt()))
 }
 
+dependencies {
+    testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.test {
+    useJUnitPlatform()
+}
+
 hytaleTools {
     javaVersion = property("java_version").toString().toInt()
     hytaleVersion = property("hytale_version").toString()
